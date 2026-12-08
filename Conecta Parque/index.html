@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONECTA PARQUE</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ENCABEZADO CONECTA PARQUE -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>CONECTA PARQUE</h1>
+        <p>Gestión urbana, rutas rápidas y participación vecinal</p>
+      </div>
+
+      <div class="selector-parque">
+        <label for="parqueSelect">Parque:</label>
+        <select id="parqueSelect"></select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <nav class="nav-modes" aria-label="Modos de uso">
+      <button class="btn-mode active" data-mode="administrar" type="button">
+        <strong>Administrar</strong>
+        <span>Concurrencia, daños y mejoras</span>
+      </button>
+
+      <button class="btn-mode" data-mode="poco-tiempo" type="button">
+        <strong>Tengo poco tiempo</strong>
+        <span>Filtros rápidos, llegada y salida</span>
+      </button>
+
+      <button class="btn-mode" data-mode="detalles" type="button">
+        <strong>Ver más detalles</strong>
+        <span>Ficha completa, puntaje y reportes</span>
+      </button>
+    </nav>
+
+    <!-- ================= ADMINISTRAR ================= -->
+    <section id="view-administrar" class="mode-view">
+      <div class="panel">
+        <div class="panel-header-row">
+          <div>
+            <h2>Administrar — <span id="adminNombreParque"></span></h2>
+            <p class="muted">Monitoreo operativo para encargados municipales</p>
+          </div>
+          <button class="btn-outline-green" id="btnReiniciarDatos" type="button">
+            Restaurar datos base
+          </button>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-top">
+            <span>Concurrencia actual en el lugar</span>
+            <span id="adminNivelOcupacion" class="tag-ocupacion"></span>
+          </div>
+          <div class="kpi-value" id="adminConcurrencia"></div>
+          <small id="adminAforoDetalle"></small>
+          <div class="progress-track" aria-hidden="true">
+            <div id="adminBarraOcupacion" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Reportes de daños realizados por usuarios</h3>
+          <ul id="adminListaDanos" class="item-list"></ul>
+        </div>
+
+        <div class="panel">
+          <h3>Mejoras propuestas por los usuarios</h3>
+          <ul id="adminListaMejoras" class="item-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TENGO POCO TIEMPO ================= -->
+    <section id="view-poco-tiempo" class="mode-view hidden">
+      <div class="panel">
+        <h2>Tengo poco tiempo</h2>
+        <p class="muted">Marca tus preferencias o escribe un nombre para filtrar al instante:</p>
+
+        <label for="buscadorRapido"><strong>Buscar parque o zona</strong></label>
+        <input
+          type="text"
+          id="buscadorRapido"
+          placeholder="Ej. Central, Mirador, cancha..."
+        />
+
+        <div class="checkbox-grid" id="preferenciasBox">
+          <label class="checkbox-item"><input type="checkbox" value="sombra" /> Sombra / descanso</label>
+          <label class="checkbox-item"><input type="checkbox" value="cancha" /> Cancha / deporte</label>
+          <label class="checkbox-item"><input type="checkbox" value="juegos" /> Juegos infantiles</label>
+          <label class="checkbox-item"><input type="checkbox" value="tranquilo" /> Entorno tranquilo</label>
+        </div>
+
+        <div id="resultadosRapidos" class="grid-2"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Aviso previo a tu hora de salida</h3>
+        <p class="muted">Ingresa cuánto tiempo estarás y cuántos minutos antes deseas el recordatorio:</p>
+        <div class="grid-2">
+          <div>
+            <label for="minutosEstadia"><strong>Tiempo de permanencia (minutos)</strong></label>
+            <input type="number" id="minutosEstadia" min="1" value="30" />
+          </div>
+          <div>
+            <label for="minutosAviso"><strong>Avisar antes de salir (minutos)</strong></label>
+            <input type="number" id="minutosAviso" min="1" value="5" />
+          </div>
+        </div>
+        <button class="btn-green full-mobile" id="btnActivarAlerta" type="button">
+          Activar aviso de salida
+        </button>
+        <div id="estadoAlertaSalida" class="alert-box hidden" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= VER MÁS DETALLES ================= -->
+    <section id="view-detalles" class="mode-view hidden">
+      <div class="panel">
+        <h2>Ver más detalles — <span id="detalleNombreParque"></span></h2>
+        <p id="detalleDescripcion"></p>
+        <div id="detalleServicios" class="detail-box"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Evalúa tu experiencia en el parque</h3>
+          <label for="puntuacionVecino"><strong>Puntuación (1 a 5)</strong></label>
+          <select id="puntuacionVecino" class="form-control">
+            <option value="5">5 - Excelente experiencia</option>
+            <option value="4">4 - Muy bueno</option>
+            <option value="3">3 - Regular</option>
+            <option value="2">2 - Puede mejorar</option>
+            <option value="1">1 - Deficiente</option>
+          </select>
+
+          <label for="comentarioVecino"><strong>Comentario</strong></label>
+          <textarea
+            id="comentarioVecino"
+            rows="3"
+            placeholder="Cuéntanos cómo estuvo tu visita..."
+          ></textarea>
+
+          <button class="btn-green full-mobile" id="btnGuardarEvaluacion" type="button">
+            Enviar puntuación
+          </button>
+          <div id="resumenEvaluaciones" class="detail-box"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Reportar un daño visto en la zona</h3>
+          <label for="tipoDanoVecino"><strong>Tipo de daño</strong></label>
+          <input
+            type="text"
+            id="tipoDanoVecino"
+            placeholder="Ej. Luminaria apagada, banca rota, fuga..."
+          />
+
+          <label for="ubicacionDanoVecino"><strong>Referencia o zona del parque</strong></label>
+          <input
+            type="text"
+            id="ubicacionDanoVecino"
+            placeholder="Ej. Cerca de la puerta norte"
+          />
+
+          <button class="btn-green full-mobile" id="btnEnviarDano" type="button">
+            Reportar daño
+          </button>
+          <div id="confirmacionDano" class="alert-box hidden" role="status" aria-live="polite"></div>
+
+          <hr class="divider" />
+
+          <h3>Proponer una mejora</h3>
+          <label for="propuestaMejora"><strong>Tu sugerencia para este parque</strong></label>
+          <input
+            type="text"
+            id="propuestaMejora"
+            placeholder="Ej. Más bancas con sombra o mejor iluminación..."
+          />
+          <button class="btn-outline-green full-mobile" id="btnEnviarMejora" type="button">
+            Enviar propuesta de mejora
+          </button>
+          <div id="confirmacionMejora" class="alert-box hidden" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
